@@ -278,36 +278,39 @@
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
     }
-    .unlock-card {
-      position: relative;
-      border-radius: var(--radius);
-      padding: 20px;
-      min-height: 340px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: #1c1c1a;
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-      color: #ffffff;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .unlock-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.1) 50%, transparent);
-      pointer-events: none;
-    }
-    .unlock-card > * {
-      position: relative;
-      z-index: 1;
-    }
-    .unlock-card.unlocked {
-      box-shadow: 0 14px 36px rgba(37, 211, 102, 0.25);
-    }
+   .unlock-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.unlock-card.unlocked {
+  border-color: var(--green);
+}
+.unlock-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.unlock-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 14px;
+}
+.unlock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
     .unlock-tag {
       align-self: flex-start;
       background: rgba(255, 255, 255, 0.18);
