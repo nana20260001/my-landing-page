@@ -278,85 +278,75 @@
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
     }
-   .unlock-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s, border-color 0.2s;
-}
-.unlock-card.unlocked {
-  border-color: var(--green);
-}
-.unlock-cover {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-}
-.unlock-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  justify-content: space-between;
-  gap: 14px;
-}
-.unlock-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-    .unlock-tag {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .unlock-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .unlock-bottom {
+    .unlock-card.unlocked {
+      border-color: var(--green);
+    }
+    .unlock-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .unlock-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .unlock-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      align-items: center;
+      gap: 8px;
+    }
+    .unlock-tag {
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
     .unlock-body h3 {
-  font-size: 20px;
-  font-weight: 700;
-  margin-top: 6px;
-  margin-bottom: 4px;
-  color: var(--text);
-}
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
     .unlock-body p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-}
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
     .status-pill {
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 9px 14px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--muted);
       text-decoration: none;
+      width: 100%;
     }
     .unlock-card.unlocked .status-pill {
-      background: #25D366;
-      color: #ffffff;
+      background: var(--green-bg);
+      color: var(--green);
     }
 
     /* FAQ */
@@ -374,3 +364,297 @@
       border-radius: 14px;
       padding: 16px 20px;
       margin-bottom: 10px;
+    }
+    .faq-item h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .reset-link {
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <button class="pill" id="langBtn">🌐 中文 / EN</button>
+      <div class="pill"><span class="dot"></span><span id="topTimer">24:00:00</span></div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1 class="hero-title" id="heroTitle">
+          Semaglutide
+          Tirzepatide
+          Retatrutide
+          GHK-CU
+          <span style="display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            免费样品
+            <a
+              href="https://wa.me/85290609348"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="
+                display: inline-flex;
+                align-items: center;
+                padding: 8px 18px;
+                background-color: #25D366;
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: 0;
+                line-height: 1.2;
+                text-decoration: none;
+                border-radius: 10px;
+                vertical-align: middle;
+              "
+            >
+              领取
+            </a>
+          </span>
+        </h1>
+        <p class="hero-desc" id="heroDesc">
+          在这里填写你的页面简介。完成右侧 3 个简单步骤，即可依次解锁下方对应的专属资源链接。
+        </p>
+        <div class="badge-row">
+          <div class="icons">
+            <div class="icon-box"><img src="a.png" alt="A" onerror="this.remove();this.parentNode.textContent='A';"></div>
+            <div class="icon-box"><img src="b.png" alt="B" onerror="this.remove();this.parentNode.textContent='B';"></div>
+            <div class="icon-box"><img src="c.png" alt="C" onerror="this.remove();this.parentNode.textContent='C';"></div>
+          </div>
+          <span id="badgeText">官方活动入口 · 本地记录进度</span>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card countdown-card">
+          <div class="countdown-label"><span class="dot"></span><span id="cdLabel">请在以下时间内完成</span></div>
+          <div class="timer-boxes">
+            <div class="t-box"><div class="t-num" id="hh">24</div><div class="t-unit" id="uH">小时</div></div>
+            <div class="t-sep">:</div>
+            <div class="t-box"><div class="t-num" id="mm">00</div><div class="t-unit" id="uM">分钟</div></div>
+            <div class="t-sep">:</div>
+            <div class="t-box"><div class="t-num" id="ss">00</div><div class="t-unit" id="uS">秒</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="stepCard">
+          <div class="step-meta">
+            <span id="stepIndex">第 1 步，共 3 步</span>
+            <span id="stepDone">已完成 0 / 3</span>
+          </div>
+          <h2 class="step-title" id="stepTitle">粘贴帖子链接</h2>
+          <p class="step-desc" id="stepDesc">
+            打开 <a href="https://example.com" target="_blank">指定页面</a>，复制分享链接并粘贴到下方输入框即可解锁第 1 项。
+          </p>
+
+          <div id="inputArea">
+            <div class="input-wrap">
+              <input type="text" id="urlInput" placeholder="https://..." />
+              <button class="btn-paste" id="pasteBtn">粘贴</button>
+            </div>
+            <div class="error-msg" id="errMsg"></div>
+            <button class="btn-primary" id="continueBtn">继续</button>
+          </div>
+
+          <div id="allDoneArea" style="display:none; text-align:center; padding:12px 0;">
+            <p style="font-weight:700; color:var(--green); font-size:18px;">🎉 全部步骤已完成！</p>
+            <p style="font-size:13px; color:var(--muted); margin-top:6px;">下方所有卡片均已解锁，点击即可访问。</p>
+          </div>
+
+          <div class="local-note" id="localNote">已保存在此设备</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 id="unlockHeading">你将解锁</h2>
+        <p id="unlockSub">三个专属资源，每完成一步解锁一个</p>
+      </div>
+      <div class="grid" id="cardsGrid"></div>
+    </section>
+
+    <section class="faq">
+      <h2 id="faqHeading">常见问题</h2>
+      <div class="faq-item">
+        <h4>这是真的吗？</h4>
+        <p>在这里说明你的资源来源、是否官方以及安全性说明。</p>
+      </div>
+      <div class="faq-item">
+        <h4>进度会丢失吗？</h4>
+        <p>不会，进度保存在当前浏览器的 localStorage 中，刷新页面依然保持解锁状态。</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TayanPept</span>
+      <button class="reset-link" id="resetBtn">重置演示进度</button>
+    </footer>
+  </div>
+
+  <script>
+    const STEPS = [
+      {
+        titleZh: "粘贴帖子链接", titleEn: "Paste Post Link",
+        descZh: '打开 <a href="https://example.com" target="_blank">这条帖子</a>，点击分享复制链接并粘贴到这里。',
+        descEn: 'Open <a href="https://example.com" target="_blank">this post</a>, copy the link and paste it below.',
+        placeholder: "https://x.com/..."
+      },
+      {
+        titleZh: "填写第二步链接或口令", titleEn: "Step 2 Link or Code",
+        descZh: "输入任意有效内容（模拟第二步完成），点击继续解锁第 2 个卡片。",
+        descEn: "Enter any text to simulate completing step 2 and unlock card #2.",
+        placeholder: "输入链接或关键词..."
+      },
+      {
+        titleZh: "完成最后一步", titleEn: "Final Step",
+        descZh: "输入最后一项确认信息，解锁全部 3 张卡片。",
+        descEn: "Enter the final confirmation to unlock all 3 cards.",
+        placeholder: "输入完成确认..."
+      }
+    ];
+
+    const REWARDS = [
+      { tag: "6 个月", title: "资源卡片 A", desc: "这里填写第一个解锁资源的简介说明。", url: "https://example.com/a", img: "card1.jpg" },
+      { tag: "6 个月", title: "资源卡片 B", desc: "这里填写第二个解锁资源的简介说明。", url: "https://example.com/b", img: "card2.jpg" },
+      { tag: "1 年", title: "资源卡片 C", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/c", img: "card3.jpg" }
+    ];
+
+    let lang = "zh";
+    let completed = JSON.parse(localStorage.getItem("demo_completed") || "0");
+    let endTime = Number(localStorage.getItem("demo_endtime"));
+    if (!endTime || endTime < Date.now()) {
+      endTime = Date.now() + 24 * 3600 * 1000;
+      localStorage.setItem("demo_endtime", endTime);
+    }
+
+    const $ = id => document.getElementById(id);
+
+    function render() {
+      const isZh = lang === "zh";
+      $("cdLabel").textContent = isZh ? "请在以下时间内完成" : "Complete within";
+      $("uH").textContent = isZh ? "小时" : "HRS";
+      $("uM").textContent = isZh ? "分钟" : "MIN";
+      $("uS").textContent = isZh ? "秒" : "SEC";
+      $("unlockHeading").textContent = isZh ? "你将解锁" : "What You'll Unlock";
+      $("unlockSub").textContent = isZh ? "三个专属资源，每完成一步解锁一个" : "Three links, unlocked step by step";
+      $("faqHeading").textContent = isZh ? "常见问题" : "FAQ";
+      $("localNote").textContent = isZh ? "已保存在此设备" : "Saved on this device";
+      $("pasteBtn").textContent = isZh ? "粘贴" : "Paste";
+      $("continueBtn").textContent = isZh ? "继续" : "Continue";
+
+      $("stepDone").textContent = isZh ? `已完成 ${completed} / 3` : `Done ${completed} / 3`;
+      if (completed >= 3) {
+        $("stepIndex").textContent = isZh ? "全部完成" : "Completed";
+        $("stepTitle").textContent = isZh ? "已全部解锁" : "All Unlocked";
+        $("stepDesc").textContent = "";
+        $("inputArea").style.display = "none";
+        $("allDoneArea").style.display = "block";
+      } else {
+        const s = STEPS[completed];
+        $("stepIndex").textContent = isZh ? `第 ${completed + 1} 步，共 3 步` : `Step ${completed + 1} of 3`;
+        $("stepTitle").textContent = isZh ? s.titleZh : s.titleEn;
+        $("stepDesc").innerHTML = isZh ? s.descZh : s.descEn;
+        $("urlInput").placeholder = s.placeholder;
+        $("inputArea").style.display = "block";
+        $("allDoneArea").style.display = "none";
+      }
+
+      $("cardsGrid").innerHTML = REWARDS.map((r, i) => {
+        const unlocked = i < completed;
+        return `
+          <div class="unlock-card ${unlocked ? "unlocked" : ""}">
+            <img class="unlock-cover" src="${r.img}" alt="${r.title}" onerror="this.style.display='none';" />
+            <div class="unlock-body">
+              <div>
+                <div class="unlock-top">
+                  <span class="unlock-tag">${r.tag}</span>
+                </div>
+                <h3>${r.title}</h3>
+                <p>${r.desc}</p>
+              </div>
+              ${unlocked
+                ? `<a class="status-pill" href="${r.url}" target="_blank">✓ ${isZh ? "点击打开" : "Open"}</a>`
+                : `<div class="status-pill">🔒 ${isZh ? "已锁定" : "Locked"}</div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateTimer() {
+      const diff = Math.max(0, endTime - Date.now());
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      $("hh").textContent = h;
+      $("mm").textContent = m;
+      $("ss").textContent = s;
+      $("topTimer").textContent = `${h}:${m}:${s}`;
+    }
+
+    $("pasteBtn").onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        $("urlInput").value = text;
+        $("errMsg").textContent = "";
+      } catch {
+        $("errMsg").textContent = "无法自动读取剪贴板，请手动按 Ctrl+V 粘贴。";
+      }
+    };
+
+    $("continueBtn").onclick = () => {
+      const val = $("urlInput").value.trim();
+      if (!val) {
+        $("errMsg").textContent = lang === "zh" ? "请先输入或粘贴内容。" : "Please enter or paste content first.";
+        return;
+      }
+      $("errMsg").textContent = "";
+      completed = Math.min(3, completed + 1);
+      localStorage.setItem("demo_completed", JSON.stringify(completed));
+      $("urlInput").value = "";
+      render();
+    };
+
+    $("langBtn").onclick = () => {
+      lang = lang === "zh" ? "en" : "zh";
+      render();
+    };
+
+    $("resetBtn").onclick = () => {
+      completed = 0;
+      endTime = Date.now() + 24 * 3600 * 1000;
+      localStorage.setItem("demo_completed", "0");
+      localStorage.setItem("demo_endtime", endTime);
+      render();
+    };
+
+    render();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
