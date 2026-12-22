@@ -271,7 +271,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       margin-bottom: 56px;
     }
@@ -296,6 +296,9 @@
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+      background: var(--accent-soft);
+      font-size: 12px;
+      color: var(--muted);
     }
     .unlock-body {
       padding: 18px 20px 20px;
@@ -439,10 +442,10 @@
         </p>
         <div class="badge-row">
           <div class="icons">
-            <div class="icon-box"><img src="1.png" alt="1" onerror="this.remove();this.parentNode.textContent='1';"></div>
-            <div class="icon-box"><img src="2.png" alt="2" onerror="this.remove();this.parentNode.textContent='2';"></div>
-            <div class="icon-box"><img src="3.png" alt="3" onerror="this.remove();this.parentNode.textContent='3';"></div>
-            <div class="icon-box"><img src="4.png" alt="4" onerror="this.remove();this.parentNode.textContent='4';"></div>
+            <div class="icon-box"><img src="1.png" alt="1" onerror="this.remove();this.parentNode.textContent='1';" /></div>
+            <div class="icon-box"><img src="2.png" alt="2" onerror="this.remove();this.parentNode.textContent='2';" /></div>
+            <div class="icon-box"><img src="3.png" alt="3" onerror="this.remove();this.parentNode.textContent='3';" /></div>
+            <div class="icon-box"><img src="4.png" alt="4" onerror="this.remove();this.parentNode.textContent='4';" /></div>
           </div>
           <span id="badgeText">官方活动入口 · 本地记录进度</span>
         </div>
@@ -462,8 +465,8 @@
 
         <div class="card" id="stepCard">
           <div class="step-meta">
-            <span id="stepIndex">第 1 步，共 3 步</span>
-            <span id="stepDone">已完成 0 / 3</span>
+            <span id="stepIndex">第 1 步，共 4 步</span>
+            <span id="stepDone">已完成 0 / 4</span>
           </div>
           <h2 class="step-title" id="stepTitle">粘贴帖子链接</h2>
           <p class="step-desc" id="stepDesc">
@@ -492,7 +495,7 @@
     <section>
       <div class="section-head">
         <h2 id="unlockHeading">你将解锁</h2>
-        <p id="unlockSub">三个专属资源，每完成一步解锁一个</p>
+        <p id="unlockSub">四个专属资源，每完成一步解锁一个</p>
       </div>
       <div class="grid" id="cardsGrid"></div>
     </section>
@@ -500,12 +503,12 @@
     <section class="faq">
       <h2 id="faqHeading">常见问题</h2>
       <div class="faq-item">
-        <h4>Is this true?</h4>
-        <p>Yes, the free samples are real. We do offer free samples, but the number of available spots is limited—click here to claim yours and learn more details...</p>
+        <h4>这是真的吗？</h4>
+        <p>在这里说明你的资源来源、是否官方以及安全性说明。</p>
       </div>
       <div class="faq-item">
-        <h4>What are the requirements for claiming it?</h4>
-        <p>the only requirement is that the shipping cost is covered by your side. Please send us your receiving address and the model/quantity you need, and we'll arrange it.</p>
+        <h4>进度会丢失吗？</h4>
+        <p>不会，进度保存在当前浏览器的 localStorage 中，刷新页面依然保持解锁状态。</p>
       </div>
     </section>
 
@@ -516,6 +519,15 @@
   </div>
 
   <script>
+    const REWARDS = [
+      { tag: "1 个月", title: "资源卡片 1", desc: "这里填写第一个解锁资源的简介说明。", url: "https://example.com/1", img: "card1.jpg" },
+      { tag: "1 个月", title: "资源卡片 2", desc: "这里填写第二个解锁资源的简介说明。", url: "https://example.com/2", img: "card2.jpg" },
+      { tag: "1 个月", title: "资源卡片 3", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/3", img: "card3.jpg" },
+      { tag: "1 个月", title: "资源卡片 4", desc: "这里填写第四个解锁资源的简介说明。", url: "https://example.com/4", img: "card4.jpg" }
+    ];
+
+    const TOTAL_STEPS = REWARDS.length;
+
     const STEPS = [
       {
         titleZh: "粘贴帖子链接", titleEn: "Paste Post Link",
@@ -530,22 +542,21 @@
         placeholder: "输入链接或关键词..."
       },
       {
+        titleZh: "填写第三步链接或口令", titleEn: "Step 3 Link or Code",
+        descZh: "输入任意有效内容（模拟第三步完成），点击继续解锁第 3 个卡片。",
+        descEn: "Enter any text to simulate completing step 3 and unlock card #3.",
+        placeholder: "输入链接或关键词..."
+      },
+      {
         titleZh: "完成最后一步", titleEn: "Final Step",
-        descZh: "输入最后一项确认信息，解锁全部 3 张卡片。",
-        descEn: "Enter the final confirmation to unlock all 3 cards.",
+        descZh: "输入最后一项确认信息，解锁全部 4 张卡片。",
+        descEn: "Enter the final confirmation to unlock all 4 cards.",
         placeholder: "输入完成确认..."
       }
     ];
 
-    const REWARDS = [
-      { tag: "1 个月", title: "资源卡片 1", desc: "这里填写第一个解锁资源的简介说明。", url: "https://example.com/1", img: "card1.jpg" },
-      { tag: "1 个月", title: "资源卡片 2", desc: "这里填写第二个解锁资源的简介说明。", url: "https://example.com/2", img: "card2.jpg" },
-      { tag: "1 个月", title: "资源卡片 3", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/3", img: "card3.jpg" },
-      { tag: "1 个月", title: "资源卡片 4", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/4", img: "card4.jpg" }
-    ];
-
     let lang = "zh";
-    let completed = JSON.parse(localStorage.getItem("demo_completed") || "0");
+    let completed = Math.min(TOTAL_STEPS, JSON.parse(localStorage.getItem("demo_completed") || "0"));
     let endTime = Number(localStorage.getItem("demo_endtime"));
     if (!endTime || endTime < Date.now()) {
       endTime = Date.now() + 24 * 3600 * 1000;
@@ -561,14 +572,14 @@
       $("uM").textContent = isZh ? "分钟" : "MIN";
       $("uS").textContent = isZh ? "秒" : "SEC";
       $("unlockHeading").textContent = isZh ? "你将解锁" : "What You'll Unlock";
-      $("unlockSub").textContent = isZh ? "三个专属资源，每完成一步解锁一个" : "Three links, unlocked step by step";
+      $("unlockSub").textContent = isZh ? `四个专属资源，每完成一步解锁一个` : `${TOTAL_STEPS} links, unlocked step by step`;
       $("faqHeading").textContent = isZh ? "常见问题" : "FAQ";
       $("localNote").textContent = isZh ? "已保存在此设备" : "Saved on this device";
       $("pasteBtn").textContent = isZh ? "粘贴" : "Paste";
       $("continueBtn").textContent = isZh ? "继续" : "Continue";
 
-      $("stepDone").textContent = isZh ? `已完成 ${completed} / 3` : `Done ${completed} / 3`;
-      if (completed >= 3) {
+      $("stepDone").textContent = isZh ? `已完成 ${completed} / ${TOTAL_STEPS}` : `Done ${completed} / ${TOTAL_STEPS}`;
+      if (completed >= TOTAL_STEPS) {
         $("stepIndex").textContent = isZh ? "全部完成" : "Completed";
         $("stepTitle").textContent = isZh ? "已全部解锁" : "All Unlocked";
         $("stepDesc").textContent = "";
@@ -576,7 +587,7 @@
         $("allDoneArea").style.display = "block";
       } else {
         const s = STEPS[completed];
-        $("stepIndex").textContent = isZh ? `第 ${completed + 1} 步，共 3 步` : `Step ${completed + 1} of 3`;
+        $("stepIndex").textContent = isZh ? `第 ${completed + 1} 步，共 ${TOTAL_STEPS} 步` : `Step ${completed + 1} of ${TOTAL_STEPS}`;
         $("stepTitle").textContent = isZh ? s.titleZh : s.titleEn;
         $("stepDesc").innerHTML = isZh ? s.descZh : s.descEn;
         $("urlInput").placeholder = s.placeholder;
@@ -588,7 +599,7 @@
         const unlocked = i < completed;
         return `
           <div class="unlock-card ${unlocked ? "unlocked" : ""}">
-            <img class="unlock-cover" src="${r.img}" alt="${r.title}" onerror="this.style.display='none';" />
+            <img class="unlock-cover" src="${r.img}" alt="未找到图片: ${r.img}" />
             <div class="unlock-body">
               <div>
                 <div class="unlock-top">
@@ -635,7 +646,7 @@
         return;
       }
       $("errMsg").textContent = "";
-      completed = Math.min(3, completed + 1);
+      completed = Math.min(TOTAL_STEPS, completed + 1);
       localStorage.setItem("demo_completed", JSON.stringify(completed));
       $("urlInput").value = "";
       render();
