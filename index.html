@@ -15,7 +15,7 @@
       --accent-soft: #f0f0eb;
       --green: #16a34a;
       --green-bg: #ecfdf3;
-      --radius: 20px;
+      --radius: 18px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
     }
 
@@ -29,7 +29,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -62,18 +62,15 @@
 
     /* Hero Section */
     .hero {
-     .grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 56px;
-}
-@media (max-width: 960px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
-}
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+    }
 
     .hero-title {
       font-size: clamp(36px, 5vw, 58px);
@@ -274,11 +271,14 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       margin-bottom: 56px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr; }
     }
     .unlock-card {
@@ -303,7 +303,53 @@
       font-size: 12px;
       color: var(--muted);
     }
-    
+    .unlock-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .unlock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .unlock-tag {
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .unlock-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 4px;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+    .unlock-body p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--muted);
+      text-decoration: none;
+      width: 100%;
+    }
     .unlock-card.unlocked .status-pill {
       background: var(--green-bg);
       color: var(--green);
@@ -476,12 +522,12 @@
   </div>
 
   <script>
-  const REWARDS = [
-  { tag: "1 个月", title: "资源卡片 1", desc: "这里填写第一个解锁资源的简介说明。", url: "https://example.com/1", img: "1.png" },
-  { tag: "1 个月", title: "资源卡片 2", desc: "这里填写第二个解锁资源的简介说明。", url: "https://example.com/2", img: "2.png" },
-  { tag: "1 个月", title: "资源卡片 3", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/3", img: "3.png" },
-  { tag: "1 个月", title: "资源卡片 4", desc: "这里填写第四个解锁资源的简介说明。", url: "https://example.com/4", img: "4.png" }
-];
+    const REWARDS = [
+      { tag: "1 个月", title: "资源卡片 1", desc: "这里填写第一个解锁资源的简介说明。", url: "https://example.com/1", img: "1.png" },
+      { tag: "1 个月", title: "资源卡片 2", desc: "这里填写第二个解锁资源的简介说明。", url: "https://example.com/2", img: "2.png" },
+      { tag: "1 个月", title: "资源卡片 3", desc: "这里填写第三个解锁资源的简介说明。", url: "https://example.com/3", img: "3.png" },
+      { tag: "1 个月", title: "资源卡片 4", desc: "这里填写第四个解锁资源的简介说明。", url: "https://example.com/4", img: "4.png" }
+    ];
 
     const TOTAL_STEPS = REWARDS.length;
 
@@ -529,7 +575,7 @@
       $("uM").textContent = isZh ? "分钟" : "MIN";
       $("uS").textContent = isZh ? "秒" : "SEC";
       $("unlockHeading").textContent = isZh ? "你将解锁" : "What You'll Unlock";
-      $("unlockSub").textContent = isZh ? `四个专属资源，每完成一步解锁一个` : `${TOTAL_STEPS} links, unlocked step by step`;
+      $("unlockSub").textContent = isZh ? "四个专属资源，每完成一步解锁一个" : `${TOTAL_STEPS} links, unlocked step by step`;
       $("faqHeading").textContent = isZh ? "常见问题" : "FAQ";
       $("localNote").textContent = isZh ? "已保存在此设备" : "Saved on this device";
       $("pasteBtn").textContent = isZh ? "粘贴" : "Paste";
